@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simuladores de Módulos de Física - CONCYTEC</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="portal-header">
+        <div class="header-content">
+            <h1>Simuladores de Módulos de Física</h1>
+            <p>Herramientas interactivas de apoyo para el desarrollo de experiencias en los módulos de laboratorio de física de las instituciones educativas del Perú.</p>
+        </div>
+    </header>
+
+    <main class="portal-container">
+        
+        <details class="module-accordion" open> <summary class="module-title">
+                <h2>Plano Inclinado</h2>
+                <span class="icon">▼</span>
+            </summary>
+            
+            <div class="module-content">
+                <div class="main-wrapper">
+                    <div class="app-container">
+                        <aside class="sidebar">
+                            <section class="control-group">
+                                <h3>Configuración Experimental</h3>
+                                <div class="slider-box">
+                                    <label>Ángulo de inclinación (α): <strong><span id="txt-angulo">30</span>°</strong></label>
+                                    <input type="range" id="sld-angulo" min="0" max="75" value="30" step="1">
+                                </div>
+                                <div class="slider-box">
+                                    <label>Masa del carrito: <strong><span id="txt-masa-carrito">200</span> g</strong></label>
+                                    <input type="range" id="sld-masa-carrito" min="50" max="500" value="200" step="10">
+                                </div>
+                                <div class="slider-box">
+                                    <label>Masa en el portapesas: <strong><span id="txt-masa">100</span> g</strong></label>
+                                    <input type="range" id="sld-masa" min="0" max="400" value="100" step="10">
+                                </div>
+                                <div class="slider-box">
+                                    <label><input type="checkbox" id="chk-rozamiento"> Considerar rozamiento</label>
+                                </div>
+                                <div class="slider-box" id="box-mu" style="display:none;">
+                                    <label>Coef. de rozamiento (μ): <strong><span id="txt-mu">0.10</span></strong></label>
+                                    <input type="range" id="sld-mu" min="0" max="0.5" value="0.10" step="0.01">
+                                </div>
+                                <button id="btn-reset" class="btn-reset">Reiniciar Simulación</button>
+                            </section>
+            
+                            <section class="data-display">
+                                <h3>Monitor de Fuerzas</h3>
+                                <div class="data-row">
+                                    <span style="color: #27ae60;">Peso del carrito (P):</span>
+                                    <span class="value" id="val-peso">2.00 N</span>
+                                </div>
+                                <div class="data-row">
+                                    <span style="color: #27ae60;">Componente en x (Px):</span>
+                                    <span class="value" id="val-caida">1.00 N</span>
+                                </div>
+                                <div class="data-row">
+                                    <span style="color: #e74c3c;">Tensión del cable (T):</span>
+                                    <span class="value" id="val-tension">1.00 N</span>
+                                </div>
+                                <div class="data-row" id="row-froz" style="display: none;">
+                                    <span style="color: #8e44ad;">Fuerza de rozamiento (Fr):</span>
+                                    <span class="value" id="val-froz">0.00 N</span>
+                                </div>
+                                <div class="data-row">
+                                    <span style="color: #1613e9;">Fuerza resultante:</span>
+                                    <span class="value" id="val-py">0 N</span>
+                                </div>                   
+                                <div id="status-tag" class="status">BUSCANDO EQUILIBRIO</div>
+                            </section>
+                            <p class="nota-cientifica">Nota: Se considera g = 10 m/s² para efectos de esta experiencia.</p>
+                        </aside>
+            
+                        <div id="canvas-holder">
+                            </div>
+                    </div>
+                </div>
+            </div>
+        </details>
+
+        <details class="module-accordion">
+            <summary class="module-title">
+                <h2>Sistemas de Poleas</h2>
+                <span class="icon">▼</span>
+            </summary>
+            <div class="module-content">
+                <div class="main-wrapper">
+                    <div class="app-container" style="text-align: center; padding: 50px;">
+                        <h3>🚧 Simulador en construcción 🚧</h3>
+                        <p>Próximamente disponible.</p>
+                    </div>
+                </div>
+            </div>
+        </details>
+
+    </main>
+
+    <footer class="portal-footer">
+        <div class="footer-content">
+            <h3>Contacto</h3>
+            <p>📍 Av. del Aire 485, San Borja, Lima</p>
+            <p>☎️ 0051-1-399-0030 anexo 1220</p>
+            <p>📧 <a href="mailto:popularizacion@concytec.gob.pe">popularizacion@concytec.gob.pe</a></p>
+        </div>
+    </footer>
+
+    <script src="sketch.js"></script>
+    
+    <script>
+        const detailsElements = document.querySelectorAll('details');
+        detailsElements.forEach(detail => {
+            detail.addEventListener('toggle', (e) => {
+                const icon = detail.querySelector('.icon');
+                if (detail.open) {
+                    icon.textContent = '▲';
+                } else {
+                    icon.textContent = '▼';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
