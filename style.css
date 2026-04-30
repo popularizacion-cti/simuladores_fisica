@@ -1,0 +1,232 @@
+:root {
+    --primary: #003366; /* Un azul más institucional para CONCYTEC */
+    --accent: #3498db;
+    --bg: #f5f7fa;
+    --panel: #ffffff;
+    --danger: #e74c3c;
+    --success: #27ae60;
+    --text-dark: #2c3e50;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg);
+    margin: 0;
+    display: flex;
+    flex-direction: column; /* Para estructurar header, main, footer */
+    min-height: 100vh;
+}
+
+/* --- ESTILOS DEL PORTAL (NUEVO) --- */
+
+.portal-header {
+    background: linear-gradient(135deg, var(--primary), #00509e);
+    color: white;
+    padding: 3rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.header-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.portal-header h1 {
+    margin: 0 0 15px 0;
+    font-size: 2.5rem;
+    letter-spacing: 1px;
+}
+
+.portal-header p {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+.portal-container {
+    max-width: 1320px;
+    margin: 40px auto;
+    padding: 0 20px;
+    flex: 1; /* Para empujar el footer hacia abajo */
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Estilos de los Acordeones (<details>) */
+.module-accordion {
+    background: var(--panel);
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    overflow: hidden;
+    border: 1px solid #e1e5eb;
+}
+
+.module-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    background-color: #f8fafd;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.3s ease;
+}
+
+.module-title:hover {
+    background-color: #eaf1f8;
+}
+
+/* Ocultar la flecha por defecto del navegador en el details */
+.module-title::-webkit-details-marker { display: none; }
+.module-title { list-style: none; }
+
+.module-title h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: var(--primary);
+}
+
+.module-title .icon {
+    font-size: 1.2rem;
+    color: #7f8c8d;
+}
+
+.module-content {
+    padding: 30px;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: center; /* Centra el simulador dentro del acordeón */
+}
+
+/* --- ESTILOS DEL FOOTER (NUEVO) --- */
+.portal-footer {
+    background: var(--primary);
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+    margin-top: auto; /* Se asegura de estar al fondo */
+}
+
+.footer-content h3 {
+    color: white;
+    border: none;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.footer-content p {
+    margin: 8px 0;
+    font-size: 0.95rem;
+    opacity: 0.85;
+}
+
+.footer-content a {
+    color: #8bc34a; /* Un color de contraste sutil (verde claro del logo Concytec) */
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.footer-content a:hover {
+    text-decoration: underline;
+}
+
+
+/* --- ESTILOS DEL SIMULADOR (TUS ESTILOS ORIGINALES ADAPTADOS) --- */
+
+.main-wrapper {
+    /* Quitamos el ancho fijo estricto para que respire dentro del acordeón */
+    width: 100%; 
+    max-width: 1240px;
+    background: var(--panel);
+    border-radius: 8px;
+    /* Reducimos la sombra interna porque el acordeón ya tiene sombra */
+    box-shadow: 0 0px 10px rgba(0,0,0,0.03); 
+    border: 1px solid #f0f0f0;
+}
+
+.app-container {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    padding: 20px;
+    gap: 20px;
+    align-items: start;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background: #fdfdfd;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #eee;
+}
+
+h3 {
+    border-bottom: 2px solid var(--bg);
+    padding-bottom: 8px;
+    margin: 0 0 15px 0;
+    font-size: 1rem;
+    color: var(--text-dark); /* Ajuste de color para no chocar con el título principal */
+}
+
+.slider-box { margin-bottom: 15px; }
+.slider-box label { display: block; font-size: 0.85rem; margin-bottom: 5px; color: #444; }
+
+.btn-reset {
+    width: 100%;
+    padding: 10px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-reset:hover { background: #2980b9; }
+
+.data-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 7px 0;
+    border-bottom: 1px solid #f1f1f1;
+    font-size: 0.9rem;
+}
+
+.status {
+    margin-top: 15px;
+    padding: 12px;
+    text-align: center;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    background: #eee;
+}
+
+.status.equilibrium { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+.status.moving { background: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+
+.nota-cientifica {
+    font-size: 0.75rem;
+    color: #7f8c8d;
+    font-style: italic;
+    line-height: 1.4;
+}
+
+#canvas-holder {
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0; /* Borde sutil para delimitar el canvas */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 10px;
+    min-height: 550px;
+}
+
+#chk-rozamiento { margin-right: 8px; cursor: pointer; }
